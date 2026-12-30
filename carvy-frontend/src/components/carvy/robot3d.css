@@ -1,0 +1,298 @@
+.carvy-robot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  isolation: isolate;
+  border-radius: 34%;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.carvy-robot:hover {
+  transform: translateY(-2px) scale(1.025);
+}
+
+.carvy-robot:active {
+  transform: translateY(0) scale(0.975);
+}
+
+.carvy-robot:focus-visible {
+  outline: 2px solid var(--orb-c1);
+  outline-offset: 3px;
+}
+
+.carvy-robot.listening-paused {
+  opacity: 0.8;
+}
+
+.carvy-robot .carvy-aura {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 50% 46%,
+      var(--orb-aura-strong) 0%,
+      var(--orb-aura) 28%,
+      transparent 68%
+    );
+  filter: blur(12px);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: carvyAuraPulse 4.6s ease-in-out infinite;
+  transition: background 0.4s ease;
+}
+
+.carvy-robot.orb-state-listening .carvy-aura,
+.carvy-robot.orb-state-waiting_for_approval .carvy-aura {
+  animation-duration: 2.6s;
+}
+
+.carvy-robot.orb-state-thinking .carvy-aura {
+  animation-duration: 2s;
+}
+
+.carvy-robot.orb-state-speaking .carvy-aura {
+  animation-duration: 1.8s;
+}
+
+.carvy-robot.orb-state-sleeping .carvy-aura {
+  animation-duration: 7.5s;
+  opacity: 0.55;
+}
+
+.carvy-robot.orb-state-error .carvy-aura {
+  animation-duration: 0.85s;
+}
+
+.carvy-robot-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.carvy-robot-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.carvy-robot-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5%;
+}
+
+.carvy-robot-fallback .fallback-antenna {
+  width: 3%;
+  height: 12%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8fa3b8, #dbe7f4);
+  position: relative;
+}
+
+.carvy-robot-fallback .fallback-antenna::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -12%;
+  width: 300%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--orb-c1);
+  box-shadow: 0 0 10px 3px var(--orb-glow);
+  transform: translateX(-50%);
+}
+
+.carvy-robot-fallback .fallback-head {
+  width: 57%;
+  aspect-ratio: 1.32;
+  border-radius: 42%;
+  background: linear-gradient(145deg, #ffffff 0%, #e8f1fb 46%, #b9cadd 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 18px rgba(2, 6, 23, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carvy-robot-fallback .fallback-screen {
+  position: relative;
+  width: 78%;
+  height: 68%;
+  border-radius: 30%;
+  background: radial-gradient(circle at 50% 58%, #0a1b31, #020611 72%);
+  box-shadow:
+    inset 0 0 0 2px rgba(125, 211, 252, 0.12),
+    inset 0 0 16px rgba(34, 211, 238, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16%;
+}
+
+.carvy-robot-fallback .fallback-screen span {
+  width: 12%;
+  height: 26%;
+  border-radius: 50%;
+  background: var(--orb-c1);
+  box-shadow: 0 0 9px 2px var(--orb-glow);
+}
+
+.carvy-robot-fallback .fallback-screen i {
+  position: absolute;
+  bottom: 18%;
+  width: 20%;
+  height: 4%;
+  border-radius: 999px;
+  background: var(--orb-c4);
+  box-shadow: 0 0 7px var(--orb-glow);
+}
+
+.carvy-robot-fallback .fallback-body {
+  width: 34%;
+  aspect-ratio: 1.05;
+  border-radius: 42%;
+  background: linear-gradient(145deg, #f9fcff 0%, #e3edf8 48%, #aebfd2 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 15px rgba(2, 6, 23, 0.3);
+  position: relative;
+}
+
+.carvy-robot-fallback .fallback-body::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--orb-c1);
+  box-shadow: 0 0 11px 3px var(--orb-glow);
+}
+
+.carvy-robot .carvy-zzz {
+  top: -7%;
+  right: -8%;
+  width: 80px;
+  height: 104px;
+  z-index: 4;
+  transform: scale(var(--robot-scale, 1));
+  transform-origin: top right;
+}
+
+.carvy-robot .carvy-zzz::before {
+  content: '';
+  position: absolute;
+  inset: -8% -10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 56% 42%,
+    rgba(125, 211, 252, 0.32) 0%,
+    rgba(56, 189, 248, 0.14) 42%,
+    transparent 72%
+  );
+  filter: blur(8px);
+  opacity: 0.85;
+  pointer-events: none;
+  animation: carvyZGlow 3.6s ease-in-out infinite;
+}
+
+.carvy-robot .carvy-z {
+  color: #f2fbff;
+  font-weight: 900;
+  text-shadow:
+    0 0 4px rgba(255, 255, 255, 0.98),
+    0 0 10px rgba(186, 230, 253, 0.98),
+    0 0 20px rgba(125, 211, 252, 0.96),
+    0 0 36px rgba(56, 189, 248, 0.9),
+    0 0 54px rgba(99, 102, 241, 0.6);
+}
+
+.carvy-robot .carvy-z-1 {
+  font-size: 17px;
+}
+
+.carvy-robot .carvy-z-2 {
+  font-size: 22px;
+}
+
+.carvy-robot .carvy-z-3 {
+  font-size: 28px;
+}
+
+.carvy-robot .carvy-z-4 {
+  font-size: 15px;
+}
+
+@keyframes carvyZGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.carvy-robot .carvy-approval-ring {
+  inset: 3%;
+  z-index: 1;
+  border-color: var(--orb-c1);
+  box-shadow:
+    0 0 18px var(--orb-glow),
+    inset 0 0 18px var(--orb-glow);
+}
+
+.carvy-robot .carvy-error-mark {
+  top: 2%;
+  right: 4%;
+  z-index: 5;
+  background: var(--orb-c1);
+  color: #24040a;
+  box-shadow:
+    0 0 14px var(--orb-glow),
+    0 0 28px var(--orb-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carvy-robot,
+  .carvy-robot:hover,
+  .carvy-robot:active {
+    transition: none;
+    transform: none;
+  }
+
+  .carvy-robot .carvy-aura,
+  .carvy-robot .carvy-z,
+  .carvy-robot .carvy-zzz::before,
+  .carvy-robot .carvy-approval-ring,
+  .carvy-robot .carvy-error-mark {
+    animation: none;
+  }
+
+  .carvy-robot .carvy-z {
+    opacity: 0.85;
+  }
+
+  .carvy-robot .carvy-zzz::before {
+    opacity: 0.65;
+  }
+}

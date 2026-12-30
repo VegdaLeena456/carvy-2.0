@@ -1,0 +1,854 @@
+.carvy-robot {
+  --eye: #67e8f9;
+  --eye-core: #e0fbff;
+  --eye-glow: rgba(34, 211, 238, 0.75);
+  --accent: #22d3ee;
+  --mouth: #7dd3fc;
+  --aura: rgba(34, 211, 238, 0.34);
+  --rim: rgba(94, 234, 212, 0.55);
+  --lid: #7dd3fc;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.carvy-robot:hover {
+  transform: scale(1.03);
+}
+
+.carvy-robot:active {
+  transform: scale(0.975);
+}
+
+.carvy-robot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 28px;
+}
+
+.carvy-robot.listening-paused {
+  opacity: 0.78;
+}
+
+.carvy-robot-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.carvy-aura {
+  position: absolute;
+  inset: 6% 2% 8%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 48%, var(--aura), transparent 68%);
+  filter: blur(16px);
+  pointer-events: none;
+  animation: carvyAuraPulse 4.2s ease-in-out infinite;
+}
+
+.carvy-soundwave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.carvy-robot.is-sleeping .carvy-aura {
+  animation-duration: 7s;
+  opacity: 0.7;
+}
+
+@keyframes carvyAuraPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* Robot SVG materials */
+.robot-shadow {
+  fill: rgba(2, 6, 23, 0.48);
+  filter: blur(3px);
+}
+
+.robot-arm,
+.robot-torso {
+  fill: url(#carvyBodyGrad);
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 1.2;
+}
+
+.robot-joint,
+.robot-neck {
+  fill: url(#carvyMetalGrad);
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1;
+}
+
+.robot-head-shadow {
+  fill: rgba(80, 100, 122, 0.35);
+}
+
+.robot-head-shell {
+  fill: url(#carvyHeadGrad);
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.3;
+}
+
+.robot-head-highlight {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.88);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.robot-head-rim {
+  fill: none;
+  stroke: var(--rim);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.42;
+}
+
+.robot-ear {
+  fill: url(#carvyBodyGrad);
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1;
+}
+
+.robot-ear-glow {
+  fill: var(--eye);
+  opacity: 0.55;
+  filter: drop-shadow(0 0 4px var(--eye-glow));
+}
+
+.robot-torso-highlight {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.robot-chest {
+  fill: rgba(15, 23, 42, 0.08);
+  stroke: rgba(148, 163, 184, 0.45);
+  stroke-width: 1.2;
+}
+
+.robot-chest-light {
+  fill: var(--eye);
+  filter: drop-shadow(0 0 6px var(--eye-glow));
+  animation: carvyChestPulse 2.8s ease-in-out infinite;
+}
+
+.robot-chest-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+@keyframes carvyChestPulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.robot-antenna-stem {
+  stroke: #9fb2c6;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.robot-antenna-bulb {
+  fill: var(--eye);
+  opacity: 0.8;
+  filter: drop-shadow(0 0 5px var(--eye-glow));
+}
+
+.robot-antenna-core {
+  fill: var(--eye-core);
+  opacity: 0.9;
+}
+
+.robot-face-screen {
+  fill: url(#carvyScreenGrad);
+  stroke: rgba(148, 163, 184, 0.35);
+  stroke-width: 1.2;
+}
+
+.robot-face-rim {
+  fill: none;
+  stroke: var(--rim);
+  stroke-width: 1.6;
+  opacity: 0.5;
+}
+
+.robot-face-glow {
+  fill: var(--aura);
+  opacity: 0.6;
+  filter: blur(10px);
+}
+
+.robot-face-glare {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* Eyes */
+.robot-eye-halo {
+  fill: var(--eye-glow);
+  opacity: 0.78;
+}
+
+.robot-eye-core {
+  fill: var(--eye);
+  filter: drop-shadow(0 0 5px var(--eye-glow));
+}
+
+.robot-eye-shine {
+  fill: var(--eye-core);
+  opacity: 0.92;
+}
+
+.robot-eye-spark {
+  fill: var(--eye-core);
+  opacity: 0.8;
+}
+
+.robot-eye-happy {
+  fill: none;
+  stroke: var(--eye);
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px var(--eye-glow));
+}
+
+.robot-eye-closed {
+  opacity: 0;
+}
+
+.robot-eyelid {
+  fill: none;
+  stroke: var(--lid);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--eye-glow));
+}
+
+.robot-eyelash {
+  fill: none;
+  stroke: var(--lid);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.robot-brow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+
+/* Mouth */
+.robot-mouth-line {
+  fill: none;
+  stroke: var(--mouth);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--eye-glow));
+}
+
+.robot-mouth-open {
+  fill: var(--mouth);
+  stroke: var(--mouth);
+  stroke-width: 1;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px var(--eye-glow));
+}
+
+/* Sleeping Z symbols */
+.carvy-zzz {
+  position: absolute;
+  top: 0;
+  right: 2%;
+  width: 86px;
+  height: 118px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.carvy-z {
+  position: absolute;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-weight: 800;
+  color: var(--eye);
+  text-shadow: 0 0 10px var(--eye-glow), 0 0 20px var(--eye-glow);
+  opacity: 0;
+  animation: carvyZFloat 4.8s ease-in-out infinite;
+}
+
+.carvy-z-1 {
+  left: 6px;
+  top: 54px;
+  font-size: 16px;
+  animation-delay: 0s;
+}
+
+.carvy-z-2 {
+  left: 28px;
+  top: 34px;
+  font-size: 20px;
+  animation-delay: 1.15s;
+}
+
+.carvy-z-3 {
+  left: 48px;
+  top: 14px;
+  font-size: 24px;
+  animation-delay: 2.3s;
+}
+
+.carvy-z-4 {
+  left: 20px;
+  top: 22px;
+  font-size: 14px;
+  animation-delay: 3.45s;
+}
+
+@keyframes carvyZFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, 10px) scale(0.6) rotate(-8deg);
+  }
+  22% {
+    opacity: 0.9;
+  }
+  68% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(20px, -36px) scale(1.2) rotate(8deg);
+  }
+}
+
+/* Thinking / processing particles */
+.carvy-think-particles {
+  position: absolute;
+  inset: 4% 0 6%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.carvy-think-particles span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--eye-glow), 0 0 14px var(--eye-glow);
+  opacity: 0;
+  animation: carvyThinkFloat 2.6s ease-in-out infinite;
+}
+
+.carvy-think-particles span:nth-child(1) {
+  left: 22%;
+  top: 34%;
+  animation-delay: 0s;
+}
+
+.carvy-think-particles span:nth-child(2) {
+  right: 18%;
+  top: 26%;
+  animation-delay: 0.65s;
+}
+
+.carvy-think-particles span:nth-child(3) {
+  right: 12%;
+  top: 52%;
+  animation-delay: 1.3s;
+}
+
+.carvy-think-particles span:nth-child(4) {
+  left: 15%;
+  top: 62%;
+  animation-delay: 1.95s;
+}
+
+@keyframes carvyThinkFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.5);
+  }
+  35% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(1.15);
+  }
+}
+
+/* Waiting for approval */
+.carvy-approval-ring {
+  position: absolute;
+  inset: 7% 5% 10%;
+  z-index: 1;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 16px var(--eye-glow), inset 0 0 14px var(--eye-glow);
+  pointer-events: none;
+  animation: carvyApprovalPulse 1.7s ease-in-out infinite;
+}
+
+@keyframes carvyApprovalPulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.03);
+  }
+}
+
+.carvy-error-mark {
+  position: absolute;
+  top: 5%;
+  right: 9%;
+  z-index: 4;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(244, 63, 94, 0.92);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.65);
+  animation: carvyErrorPulse 1.25s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes carvyErrorPulse {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.82;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carvy-robot,
+  .carvy-robot:hover,
+  .carvy-robot:active {
+    transition: none;
+    transform: none;
+  }
+
+  .carvy-aura,
+  .robot-chest-light,
+  .carvy-z,
+  .carvy-think-particles span,
+  .carvy-approval-ring,
+  .carvy-error-mark {
+    animation: none;
+  }
+
+  .carvy-z {
+    opacity: 0.45;
+  }
+
+  .carvy-think-particles span {
+    opacity: 0.45;
+  }
+}
+
+/* Emotion / activity status card */
+.carvy-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+}
+
+.carvy-status-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.carvy-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #22d3ee;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.75);
+  animation: carvyStatusPulse 2s ease-in-out infinite;
+}
+
+.carvy-status-label {
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.carvy-status-emotion {
+  font-size: 10px;
+  font-weight: 600;
+  color: #67e8f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.carvy-status-caption {
+  max-width: 100%;
+  font-size: 11px;
+  line-height: 1.3;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.carvy-status-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.carvy-mic-pill,
+.carvy-approval-pill,
+.carvy-error-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1.5;
+  white-space: nowrap;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(148, 163, 184, 0.08);
+  color: #94a3b8;
+}
+
+.carvy-mic-pill.active {
+  color: #67e8f9;
+  border-color: rgba(34, 211, 238, 0.32);
+  background: rgba(34, 211, 238, 0.1);
+}
+
+.carvy-mic-pill.recording {
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.42);
+  background: rgba(244, 63, 94, 0.14);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.22);
+}
+
+.carvy-approval-pill {
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.38);
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.carvy-error-pill {
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.42);
+  background: rgba(244, 63, 94, 0.14);
+}
+
+.carvy-status-executing {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #86efac;
+  white-space: nowrap;
+}
+
+.carvy-spin {
+  animation: carvySpin 0.9s linear infinite;
+}
+
+@keyframes carvySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes carvyStatusPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.carvy-status.activity-error .carvy-status-dot {
+  background: #fb7185;
+  box-shadow: 0 0 9px rgba(244, 63, 94, 0.8);
+}
+
+.carvy-status.activity-error .carvy-status-label,
+.carvy-status.activity-error .carvy-status-emotion {
+  color: #fecdd3;
+}
+
+.carvy-status.activity-waiting_for_approval .carvy-status-dot {
+  background: #fbbf24;
+  box-shadow: 0 0 9px rgba(251, 191, 36, 0.8);
+}
+
+.carvy-status.activity-waiting_for_approval .carvy-status-label,
+.carvy-status.activity-waiting_for_approval .carvy-status-emotion {
+  color: #fde68a;
+}
+
+.carvy-status.activity-listening .carvy-status-dot {
+  background: #22d3ee;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
+}
+
+.carvy-status.activity-listening .carvy-status-label {
+  color: #a5f3fc;
+}
+
+.carvy-status.activity-thinking .carvy-status-dot {
+  background: #a78bfa;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.85);
+}
+
+.carvy-status.activity-thinking .carvy-status-label {
+  color: #ddd6fe;
+}
+
+.carvy-status.activity-speaking .carvy-status-dot {
+  background: #f472b6;
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.85);
+}
+
+.carvy-status.activity-speaking .carvy-status-label {
+  color: #fbcfe8;
+}
+
+.carvy-status.activity-executing .carvy-status-dot {
+  background: #34d399;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
+}
+
+.carvy-status.activity-executing .carvy-status-label {
+  color: #a7f3d0;
+}
+
+.carvy-status.activity-sleeping .carvy-status-dot {
+  background: #64748b;
+  box-shadow: none;
+  animation-duration: 6s;
+}
+
+.carvy-status.activity-sleeping .carvy-status-label {
+  color: #94a3b8;
+}
+
+.carvy-status.activity-sleeping .carvy-status-emotion {
+  color: #94a3b8;
+}
+
+.carvy-status.compact .carvy-status-caption {
+  display: none;
+}
+
+.carvy-status.compact .carvy-status-top {
+  gap: 5px;
+}
+
+.carvy-status.compact .carvy-status-label {
+  font-size: 9.5px;
+}
+
+.carvy-status.compact .carvy-status-emotion {
+  font-size: 9.5px;
+}
+
+.carvy-status.compact .carvy-status-tags {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+/* Compact mini chat panel */
+.mini-chat-panel {
+  width: 300px;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.mini-chat-panel.activity-error,
+.mini-chat-panel.activity-waiting_for_approval {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.mini-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 0 2px;
+}
+
+.mini-control-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(148, 163, 184, 0.8);
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+
+.mini-control-btn:hover {
+  color: #e0f2fe;
+  background: rgba(34, 211, 238, 0.1);
+  transform: scale(1.06);
+}
+
+.mini-chat-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 46px;
+}
+
+.mini-chat-panel .mini-stream-box {
+  width: 100%;
+  min-height: 46px;
+  max-height: 112px;
+  padding: 6px 2px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-size: 12px;
+  line-height: 1.42;
+}
+
+.mini-chat-panel .mini-compose-form {
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+}
+
+.mini-chat-panel .compact-compose-row {
+  gap: 0;
+}
+
+.mini-chat-panel .compact-text-input {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mini-chat-panel .compact-text-input:focus {
+  border: none;
+  box-shadow: none;
+}
+
+/* Full HUD stage status */
+.orb-caption .carvy-status {
+  align-items: center;
+  text-align: center;
+}
+
+.orb-caption .carvy-status-top {
+  justify-content: center;
+}
+
+.orb-caption .carvy-status-tags {
+  justify-content: center;
+}
+
+@media (max-width: 380px) {
+  .mini-chat-panel {
+    width: min(300px, calc(100vw - 24px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carvy-status-dot,
+  .carvy-spin {
+    animation: none;
+  }
+
+  .mini-control-btn {
+    transition: none;
+  }
+}

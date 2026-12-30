@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carvy Cursor</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        pointer-events: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      #cursor {
+        position: absolute;
+        left: 10px;
+        top: 10px;
+        width: 24px;
+        height: 30px;
+        filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.95))
+          drop-shadow(0 0 12px rgba(168, 85, 247, 0.6));
+        transform-origin: 2px 2px;
+      }
+
+      #cursor svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      body.acting #cursor {
+        animation: carvy-cursor-glow 0.65s ease-in-out infinite alternate;
+      }
+
+      @keyframes carvy-cursor-glow {
+        from {
+          filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.95))
+            drop-shadow(0 0 10px rgba(168, 85, 247, 0.5));
+        }
+        to {
+          filter: drop-shadow(0 0 9px rgba(56, 189, 248, 1))
+            drop-shadow(0 0 18px rgba(168, 85, 247, 0.8));
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body.acting #cursor {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cursor" aria-hidden="true">
+      <svg viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="carvyCursorFill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#67e8f9" />
+            <stop offset="55%" stop-color="#38bdf8" />
+            <stop offset="100%" stop-color="#a855f7" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M2 2 L2 23 L8 17.5 L12.5 27 L16.2 25.3 L11.8 16.2 L20 16.2 Z"
+          fill="url(#carvyCursorFill)"
+          stroke="#ffffff"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+    <script>
+      const cursor = document.getElementById('cursor');
+      window.carvyOverlay?.onCursorState?.((state) => {
+        document.body.classList.toggle('acting', Boolean(state?.action));
+        if (state?.action) {
+          cursor.style.animation = 'none';
+          void cursor.offsetWidth;
+          cursor.style.animation = '';
+        }
+      });
+    </script>
+  </body>
+</html>
